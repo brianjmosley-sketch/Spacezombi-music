@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #050508;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #ff2d78 #0d0d14;
+  }
+
+  *::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: #0d0d14;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #ff2d78;
+  }
+}
+
+@layer components {
+  .neon-text-pink {
+    color: #ff2d78;
+    text-shadow: 0 0 10px #ff2d78, 0 0 24px rgba(255, 45, 120, 0.6);
+  }
+
+  .neon-text-cyan {
+    color: #00f0ff;
+    text-shadow: 0 0 10px #00f0ff, 0 0 24px rgba(0, 240, 255, 0.6);
+  }
+
+  .neon-border-pink {
+    border-color: #ff2d78;
+    box-shadow: 0 0 8px rgba(255, 45, 120, 0.4), inset 0 0 8px rgba(255, 45, 120, 0.05);
+  }
+
+  .neon-border-cyan {
+    border-color: #00f0ff;
+    box-shadow: 0 0 8px rgba(0, 240, 255, 0.4), inset 0 0 8px rgba(0, 240, 255, 0.05);
+  }
+
+  .glitch {
+    position: relative;
+    display: inline-block;
+  }
+
+  .glitch::before,
+  .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .glitch::before {
+    color: #00f0ff;
+    clip-path: polygon(0 0, 100% 0, 100% 30%, 0 30%);
+    animation: glitch-top 5s steps(1) infinite;
+  }
+
+  .glitch::after {
+    color: #ff2d78;
+    clip-path: polygon(0 70%, 100% 70%, 100% 100%, 0 100%);
+    animation: glitch-bottom 5s steps(1) infinite;
+  }
+
+  .section-label {
+    @apply font-display text-neon-cyan text-xs tracking-[0.4em] uppercase mb-4;
+  }
+
+  .section-heading {
+    @apply font-display text-4xl md:text-5xl font-black tracking-wide mb-12;
+  }
+}
+
+@keyframes glitch-top {
+  0%, 90%, 100% { transform: translate(0); opacity: 0; }
+  91% { transform: translate(-3px, -1px); opacity: 0.8; }
+  93% { transform: translate(3px, 1px); opacity: 0.8; }
+  95% { transform: translate(-2px, 0); opacity: 0.8; }
+  97% { opacity: 0; }
+}
+
+@keyframes glitch-bottom {
+  0%, 85%, 100% { transform: translate(0); opacity: 0; }
+  86% { transform: translate(3px, 1px); opacity: 0.8; }
+  88% { transform: translate(-3px, -1px); opacity: 0.8; }
+  90% { transform: translate(2px, 0); opacity: 0.8; }
+  92% { opacity: 0; }
+}
